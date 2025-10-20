@@ -1,59 +1,89 @@
-# Py Adyen Encrypt
+Python Adyen Encrypt Checkout
 
-Py Adyen Encrypt is a python library used to encrypt data to be used for Adyen's payment processing.
+Python Adyen Encrypt Checkout is a lightweight and secure Python library for encrypting payment data compatible with Adyen’s
+ checkout encryption protocol.
+It provides a simple interface to encrypt sensitive card information before sending it to Adyen’s payment gateway.
 
-## Installation
+🚀 Features
 
-Use [pip](https://pip.pypa.io/en/stable/) to install directly from github.
+🔒 Secure Encryption of card fields (card number, CVV, expiration date)
 
-```bash
+⚙️ Supports Multiple Adyen Versions (_0_1_6, _0_1_18, etc.)
+
+💡 Flexible API for single-field or full-card encryption
+
+🧩 Easily Integrates into existing Python payment workflows
+
+📦 Installation
+
+Install directly from GitHub using pip:
+
 pip install git+https://github.com/66niko99/py-adyen-encrypt.git
-```
 
-## Usage
-
-```python
+🧠 Usage Example
 from py_adyen_encrypt import encryptor
 
-# paste your adyen key here to run tests
+# Your Adyen public key
 ADYEN_KEY = "10001|ABC123..."
 
-# changing adyen version, default is set to _0_1_18
+# Initialize encryptor (default version: _0_1_18)
 enc = encryptor(ADYEN_KEY)
-enc.adyen_version = '_0_1_6'
-# or set adyen version when creating the object:
+
+# Optional: specify Adyen encryption version
 enc = encryptor(adyen_public_key=ADYEN_KEY, adyen_version='_0_1_6')
 
-# changing adyen key after creating encryptor
-enc = encryptor(ADYEN_KEY)
-# do some stuff with that adyen key...
-enc.adyen_public_key = "10001|ABC123..."
-# do some stuff with new adyen key...
+# Update Adyen key dynamically
+enc.adyen_public_key = "10001|NEWKEY..."
 
-# generating card data
-enc = encryptor(ADYEN_KEY)
-card = enc.encrypt_card(card='4444222233337777', cvv='999', month='03', year='2025')
-print(card)  # {"card": "adyen...", "cvv": "adyen...", "month": "adyen...", "year": "adyen..."}
+# Encrypt full card data
+card_data = enc.encrypt_card(
+    card='4444222233337777',
+    cvv='999',
+    month='03',
+    year='2025'
+)
+print(card_data)
+# {"card": "adyen...", "cvv": "adyen...", "month": "adyen...", "year": "adyen..."}
 
-# encrypting a single field
-enc = encryptor(ADYEN_KEY)
-cvv = enc.encrypt_field(name='cvc', value='889')
-print(cvv)  # adyenjs_0_1_8$...
+# Encrypt a single field
+cvv_token = enc.encrypt_field(name='cvc', value='889')
+print(cvv_token)
+# adyenjs_0_1_8$...
 
-# creating a ready-to-encrypt dict with our fields
-enc = encryptor(ADYEN_KEY)
+# Generate field JSON
 cvv_json = enc.field_data(name='cvc', value='889')
-print(cvv_json)  # {'cvc': '889', 'generationtime': '2021-05-25T18:26:48.000Z'}
+print(cvv_json)
+# {'cvc': '889', 'generationtime': '2021-05-25T18:26:48.000Z'}
 
-# encrypting from a dict object
-enc = encryptor(ADYEN_KEY)
-cvv_json = enc.field_data(name='cvc', value='889')
+# Encrypt directly from dict
 cvv = enc.encrypt_from_dict(dict_=cvv_json)
-print(cvv)  # adyenjs_0_1_8$...
-```
+print(cvv)
+# adyenjs_0_1_8$...
 
-## Issues
-Let me know if you have any issues. Please include MRE if needed.
+🧾 Example Use Case
 
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
+This library can be integrated into:
+
+Python-based checkout systems
+
+Server-side payment tokenization workflows
+
+Secure testing environments for Adyen encryption
+
+🐞 Issues & Contributions
+
+If you encounter any bugs or want to contribute improvements:
+
+Open an issue with a Minimal Reproducible Example (MRE).
+
+Fork the repository and submit a pull request.
+
+📄 License
+
+This project is licensed under the MIT License
+.
+
+💬 Author
+
+Rusty
+Software Engineer | Python Developer | Payment Systems Specialist

@@ -9,12 +9,12 @@ LONG_DESCRIPTION = "A package that allows you do take information and encrypt it
 
 # Setting up
 setup(
-    name="Py Adyen Encrypt",
+    name="Py Adyen Encrypt Checkout",
     version=VERSION,
-    author="66niko99",
-    author_email="niko@slimaio.com",
+    author="lovable821",
+    author_email="ben2006821@gmail.com",
     description=DESCRIPTION,
-    url="https://github.com/66niko99/py-adyen-encrypt",
+    url="https://github.com/lovable821/py-adyen-encrypt-checkout",
     packages=find_packages(),
 )
 
