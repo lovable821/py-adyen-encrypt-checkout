@@ -8,6 +8,7 @@ import json
 import base64
 
 
+
 class encryptor:
     def __init__(self, adyen_public_key, adyen_version='_0_1_8', adyen_prefix='adyenjs'):
         """

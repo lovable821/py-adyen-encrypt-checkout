@@ -18,7 +18,7 @@ It provides a simple interface to encrypt sensitive card information before send
 
 Install directly from GitHub using pip:
 
-pip install git+https://github.com/66niko99/py-adyen-encrypt.git
+pip install git+https://github.com/lovable821/py-adyen-encrypt-checkout.git
 
 🧠 Usage Example
 from py_adyen_encrypt import encryptor
